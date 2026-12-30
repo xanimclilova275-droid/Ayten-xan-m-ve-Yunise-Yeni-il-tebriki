@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aytən xanım və Yunisə 2027 Yeni İl Təbriki</title>
+    <!-- Google Fonts: Great Vibes, Cormorant Garamond, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson-dark: #2a040b;
+            --crimson-mid: #5c0918;
+            --crimson-bright: #8e1127;
+            --crimson-velvet: #6f0d1e;
+            --gold-light: #fff3cc;
+            --gold-main: #e6c265;
+            --gold-deep: #b88a28;
+            --gold-shadow: #704e10;
+            --cream-paper: #fdf6e9;
+            --cream-edge: #f1e1c1;
+            --ink-dark: #3a1017;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold-light);
+            background:
+                radial-gradient(circle at 20% 20%, rgba(230, 194, 101, 0.22), transparent 42%),
+                radial-gradient(circle at 80% 15%, rgba(255, 110, 120, 0.2), transparent 45%),
+                radial-gradient(circle at 50% 60%, rgba(168, 22, 47, 0.45), transparent 60%),
+                radial-gradient(circle at top, #6b0c1d 0%, #34050e 65%, #160206 100%);
+            position: relative;
+            padding: 24px 16px;
+        }
+
+        /* Arxa fon üçün Canvas (Bokeh, Qar, Atəşfəşanlıq, Konfetti) */
+        #bgCanvas, #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #bgCanvas { z-index: 1; }
+        #fxCanvas { z-index: 15; }
+
+        /* Musiqi düyməsi */
+        .audio-btn {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 30;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(230, 194, 101, 0.65);
+            background: rgba(42, 4, 11, 0.68);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--gold-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(230, 194, 101, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold-light);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(230, 194, 101, 0.35);
+        }
+
+        .audio-btn.playing {
+            background: linear-gradient(135deg, rgba(142, 17, 39, 0.9), rgba(82, 9, 22, 0.92));
+            border-color: #fff3cc;
+        }
+
+        .music-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+
+        .music-bars span {
+            width: 3px;
+            height: 4px;
+            background: var(--gold-main);
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .audio-btn.playing .music-bars span:nth-child(1) { animation: barBounce 0.6s infinite alternate; }
+        .audio-btn.playing .music-bars span:nth-child(2) { animation: barBounce 0.8s 0.15s infinite alternate; }
+        .audio-btn.playing .music-bars span:nth-child(3) { animation: barBounce 0.55s 0.3s infinite alternate; }
+
+        @keyframes barBounce {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* Yuxarıdakı isti Yeni İl girlyanda işıqları */
+        .garland-container {
+            position: fixed;
+            top: -6px;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            z-index: 12;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .garland-wire {
+            position: absolute;
+            top: 0;
+            left: -2%;
+            width: 104%;
+            height: 36px;
+            border-bottom: 2px solid rgba(25, 10, 12, 0.85);
+            border-radius: 50%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 0 18px;
+        }
+
+        .bulb {
+            position: relative;
+            width: 10px;
+            height: 15px;
+            border-radius: 50% 50% 45% 45%;
+            transform: translateY(11px);
+            animation: warmGlow 2.2s infinite alternate ease-in-out;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 2px;
+            width: 6px;
+            height: 5px;
+            background: #2b1d14;
+            border-radius: 2px;
+        }
+
+        .bulb:nth-child(3n+1) {
+            background: #fff2b2;
+            box-shadow: 0 0 14px 4px rgba(255, 222, 122, 0.85), 0 0 28px 8px rgba(255, 190, 80, 0.4);
+            animation-delay: 0s;
+        }
+
+        .bulb:nth-child(3n+2) {
+            background: #ffd166;
+            box-shadow: 0 0 14px 4px rgba(255, 196, 77, 0.8), 0 0 26px 8px rgba(255, 140, 60, 0.35);
+            animation-delay: 0.7s;
+        }
+
+        .bulb:nth-child(3n+3) {
+            background: #ff99ac;
+            box-shadow: 0 0 14px 4px rgba(255, 130, 155, 0.8), 0 0 26px 8px rgba(255, 77, 109, 0.35);
+            animation-delay: 1.4s;
+        }
+
+        @keyframes warmGlow {
+            0% { opacity: 0.55; transform: translateY(11px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(11px) scale(1.12); }
+        }
+
+        /* Mərkəzi Başlıq (Zərf bağlı ikən) */
+        .top-title {
+            position: relative;
+            z-index: 6;
+            text-align: center;
+            margin-bottom: 24px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .top-title .eyebrow {
+            font-size: 0.82rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold-main);
+            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .top-title h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.1rem, 5vw, 3.1rem);
+            font-weight: 400;
+            background: linear-gradient(45deg, #fff6d1, #e6c265, #fff9e6, #c49632);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+        }
+
+        body.envelope-opened .top-title {
+            opacity: 0.2;
+            transform: translateY(-16px) scale(0.96);
+        }
+
+        /* 3D ZƏRF KONTEYNERİ */
+        .scene {
+            position: relative;
+            z-index: 10;
+            width: min(92vw, 440px);
+            height: 290px;
+            perspective: 1400px;
+            margin: 0 auto;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+
+        body.envelope-opened .scene {
+            transform: scale(0.96);
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope-wrapper:not(.open):hover {
+            transform: translateY(-6px) rotateX(4deg);
+        }
+
+        .envelope-wrapper.open .envelope-back,
+        .envelope-wrapper.open .envelope-liner,
+        .envelope-wrapper.open .envelope-front,
+        .envelope-wrapper.open .envelope-gold-trim,
+        .envelope-wrapper.open .envelope-top {
+            opacity: 0.38;
+            transition: opacity 0.6s ease;
+        }
+
+        body.envelope-opened .scene {
+            margin-top: 290px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope-wrapper:not(.open):hover {
+            transform: translateY(-6px) rotateX(4deg);
+        }
+
+        /* Zərfin arxa divarı */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: linear-gradient(155deg, #640c1b 0%, #3d0610 100%);
+            border: 1.5px solid rgba(230, 194, 101, 0.72);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.78),
+                0 0 40px rgba(230, 194, 101, 0.16),
+                inset 0 0 35px rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        /* Zərfin içindəki lüks astar (gold foil pattern) */
+        .envelope-liner {
+            position: absolute;
+            inset: 6px;
+            border-radius: 10px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 243, 204, 0.35), transparent 50%),
+                linear-gradient(135deg, #d9b04c 0%, #9f731f 45%, #f3d98b 100%);
+            opacity: 0.25;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* MƏKTUB (İsti krem/qızılı kağız teksturalı) */
+        .letter {
+            position: absolute;
+            left: 5%;
+            bottom: 12px;
+            width: 90%;
+            height: 262px;
+            border-radius: 16px;
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 60%),
+                linear-gradient(180deg, #fffaf0 0%, #f9ebd2 100%);
+            color: var(--ink-dark);
+            border: 2px solid #d4af37;
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.45),
+                inset 0 0 0 5px rgba(255, 250, 240, 0.9),
+                inset 0 0 0 6px rgba(212, 175, 55, 0.55);
+            padding: 26px 22px 24px;
+            text-align: center;
+            z-index: 2;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transform: translateY(0) scale(0.96);
+            transition:
+                transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                height 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.85s ease,
+                left 0.85s ease,
+                box-shadow 0.9s ease;
+        }
+
+        .envelope-wrapper.open .letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            bottom: auto;
+            width: min(92vw, 490px);
+            height: auto;
+            max-height: 84vh;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 40;
+            padding: 34px 28px 28px;
+            cursor: default;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.8),
+                0 0 50px rgba(230, 194, 101, 0.42),
+                inset 0 0 0 5px rgba(255, 250, 240, 0.95),
+                inset 0 0 0 6.5px rgba(212, 175, 55, 0.75);
+        }
+
+        /* Məktubun bağlama düyməsi */
+        .close-letter-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(184, 138, 40, 0.55);
+            background: rgba(253, 246, 233, 0.95);
+            color: #630919;
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 9, 25, 0.16);
+            transition: all 0.25s ease;
+            z-index: 5;
+        }
+
+        .envelope-wrapper.open .close-letter-btn {
+            display: inline-flex;
+        }
+
+        .close-letter-btn:hover {
+            background: #630919;
+            color: #fff3cc;
+            border-color: #630919;
+            transform: rotate(90deg) scale(1.06);
+        }
+
+        /* Məktubun incə künc bəzəkləri */
+        .corner-ornament {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: rgba(184, 138, 40, 0.65);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .c-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; border-radius: 6px 0 0 0; }
+        .c-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; border-radius: 0 6px 0 0; }
+        .c-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; border-radius: 0 0 0 6px; }
+        .c-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; border-radius: 0 0 6px 0; }
+
+        .letter-year-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #7c0e21, #4a0713);
+            color: #ffe9a8;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(92, 9, 24, 0.3);
+        }
+
+        .letter h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.55rem, 4.2vw, 1.92rem);
+            font-weight: 700;
+            color: #630919;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px auto 14px;
+            width: 72%;
+        }
+
+        .gold-divider::before, .gold-divider::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #c99d3b, transparent);
+        }
+
+        .gold-divider span {
+            color: #c99d3b;
+            font-size: 0.9rem;
+        }
+
+        .letter p {
+            font-size: 0.93rem;
+            line-height: 1.72;
+            color: #46171e;
+            font-weight: 400;
+            margin-bottom: 13px;
+        }
+
+        .highlight-crimson {
+            color: #8a0f25;
+            font-weight: 600;
+        }
+
+        /* Balaca Yunis üçün xüsusi sevincli qutu */
+        .yunis-card {
+            position: relative;
+            margin: 16px 0;
+            padding: 15px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fff5d6 0%, #ffe6eb 50%, #e8f4ff 100%);
+            border: 1.5px dashed #d4a024;
+            box-shadow: 0 6px 18px rgba(138, 15, 37, 0.08);
+            text-align: center;
+        }
+
+        .yunis-card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #7c0e21;
+            margin-bottom: 5px;
+        }
+
+        .yunis-card p {
+            font-size: 0.87rem;
+            color: #4b1d24;
+            margin-bottom: 0;
+            line-height: 1.62;
+        }
+
+        .signature-block {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(201, 157, 59, 0.35);
+        }
+
+        .sig-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: #7a2634;
+        }
+
+        .sig-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.05rem;
+            color: #630919;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        /* Zərfin Ön Qanadları (CSS clip-path ilə hamar və responsiv) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, #8b1126 0%, #630919 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            box-shadow: inset -2px 0 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(240deg, #7e0f22 0%, #580816 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            box-shadow: inset 2px 0 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #a2162f 0%, #720c1e 65%, #590816 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-bottom: 1.5px solid rgba(230, 194, 101, 0.65);
+        }
+
+        /* İncə qızılı çərçivə parıltısı */
+        .envelope-gold-trim {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            border: 1.5px solid rgba(230, 194, 101, 0.65);
+            pointer-events: none;
+            z-index: 6;
+            box-shadow: inset 0 0 18px rgba(230, 194, 101, 0.14);
+        }
+
+        /* Zərfin 3D Üst Qapağı */
+        .envelope-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+            z-index: 7;
+            pointer-events: none;
+            filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+        }
+
+        .envelope-top-shape {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #b61935 0%, #891025 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top: 1.5px solid rgba(255, 232, 163, 0.75);
+            position: relative;
+        }
+
+        .envelope-top-shape::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 243, 204, 0.22), transparent 55%);
+        }
+
+        .envelope-wrapper.open .envelope-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.15s;
+        }
+
+        /* Realistik Qızılı Mum Möhür (Wax Seal) */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            z-index: 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background:
+                radial-gradient(circle at 30% 28%, #fff6cc 0%, #e5be58 32%, #b58322 72%, #7a520c 100%);
+            box-shadow:
+                0 10px 26px rgba(0, 0, 0, 0.65),
+                0 0 24px rgba(230, 194, 101, 0.65),
+                inset 0 2px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -4px 8px rgba(90, 55, 5, 0.7);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+            pointer-events: none;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(112, 74, 10, 0.55);
+            box-shadow: inset 0 1px 4px rgba(255, 245, 200, 0.65);
+        }
+
+        .wax-seal .seal-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #4f2e05;
+            letter-spacing: 1px;
+            line-height: 1;
+            text-shadow: 0 1px 1px rgba(255, 245, 200, 0.7);
+        }
+
+        .wax-seal .seal-icon {
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+
+        .envelope-wrapper:not(.open):hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -70%) scale(0.35) rotate(-25deg);
+        }
+
+        /* Köməkçi İnteraktiv Yazı */
+        .hint {
+            position: relative;
+            z-index: 12;
+            margin-top: 28px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            background: rgba(42, 4, 11, 0.55);
+            border: 1px solid rgba(230, 194, 101, 0.35);
+            backdrop-filter: blur(8px);
+            font-size: 0.88rem;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+            text-align: center;
+            cursor: pointer;
+            animation: softPulse 2.4s infinite ease-in-out;
+            transition: background 0.3s ease;
+        }
+
+        .hint:hover {
+            background: rgba(110, 13, 30, 0.75);
+        }
+
+        @keyframes softPulse {
+            0%, 100% { opacity: 0.78; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-2px); }
+        }
+
+        /* Aşağıdakı İncə Bayram Silueti və Hərəkətli Qatar */
+        .horizon-scene {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 110px;
+            z-index: 4;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ground-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            background: linear-gradient(180deg, rgba(255, 240, 210, 0.25), #1a0308);
+            border-top: 1px solid rgba(230, 194, 101, 0.25);
+        }
+
+        /* Parlaq Qatar Silueti */
+        .train-track {
+            position: absolute;
+            bottom: 22px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(230, 194, 101, 0.2);
+        }
+
+        .train-silhouette {
+            position: absolute;
+            bottom: 23px;
+            left: -220px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            opacity: 0.82;
+            animation: trainJourney 22s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 214, 112, 0.35));
+        }
+
+        @keyframes trainJourney {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 280px)); }
+        }
+
+        .train-car {
+            width: 48px;
+            height: 22px;
+            background: #2b060d;
+            border: 1px solid rgba(230, 194, 101, 0.45);
+            border-radius: 4px 4px 2px 2px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 0 3px;
+        }
+
+        .train-car.engine {
+            width: 58px;
+            height: 25px;
+            border-radius: 4px 12px 2px 2px;
+            position: relative;
+        }
+
+        .train-car.engine::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            bottom: 6px;
+            width: 24px;
+            height: 8px;
+            background: linear-gradient(90deg, rgba(255, 240, 175, 0.9), transparent);
+            clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+        }
+
+        .win {
+            width: 7px;
+            height: 7px;
+            background: #ffe082;
+            border-radius: 1px;
+            box-shadow: 0 0 6px #ffd166;
+        }
+
+        /* Kənarlardakı İşıqlı Yolka və Hədiyyələr */
+        .side-tree {
+            position: absolute;
+            bottom: 16px;
+            width: clamp(120px, 16vw, 220px);
+            height: auto;
+            opacity: 0.92;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .side-tree.left { left: clamp(4px, 2vw, 32px); }
+        .side-tree.right { right: clamp(4px, 2vw, 32px); }
+
+        body.envelope-opened .side-tree {
+            opacity: 1;
+            transform: scale(1.04);
+        }
+
+        /* Ağac üzərindəki işıqların yanıb-sönməsi */
+        .tree-twinkle {
+            animation: treeLightBlink 1.8s infinite alternate ease-in-out;
+        }
+        .tree-twinkle.d2 { animation-delay: 0.6s; }
+        .tree-twinkle.d3 { animation-delay: 1.2s; }
+        @keyframes treeLightBlink {
+            0% { opacity: 0.4; transform: scale(0.88); transform-origin: center; }
+            100% { opacity: 1; transform: scale(1.18); transform-origin: center; }
+        }
+
+        /* Yuxarıdakı Şam budaqları və pırıl-pırıl oyuncaq küncləri */
+        .corner-bough {
+            position: fixed;
+            top: 0;
+            width: clamp(110px, 15vw, 190px);
+            height: auto;
+            z-index: 11;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+        }
+        .corner-bough.left { left: 0; }
+        .corner-bough.right { right: 0; transform: scaleX(-1); }
+
+        /* Skrol zolağı */
+        .letter::-webkit-scrollbar { width: 5px; }
+        .letter::-webkit-scrollbar-track { background: transparent; }
+        .letter::-webkit-scrollbar-thumb {
+            background: rgba(184, 138, 40, 0.45);
+            border-radius: 10px;
+        }
+
+        /* Mobil Uyğunlaşma */
+        @media (max-width: 720px) {
+            .corner-bough { width: 88px; opacity: 0.85; }
+            .side-tree { width: 105px; opacity: 0.72; bottom: 18px; }
+            .side-tree.left { left: -10px; }
+            .side-tree.right { right: -10px; }
+        }
+
+        @media (max-width: 540px) {
+            body { padding: 68px 14px 115px; }
+            .audio-btn { top: 14px; right: 14px; padding: 8px 14px; font-size: 0.78rem; }
+            .scene { height: 245px; max-width: 340px; }
+            .envelope-wrapper.open .letter {
+                padding: 32px 18px 22px;
+                max-height: 82vh;
+            }
+            .wax-seal { width: 66px; height: 66px; }
+            .side-tree { width: 82px; opacity: 0.58; }
+            .corner-bough { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arxa fon Canvas (Bokeh və Qar) -->
+    <canvas id="bgCanvas"></canvas>
+    <!-- Ön plan FX Canvas (Atəşfəşanlıq və Konfetti) -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Musiqi Qutusu Düyməsi -->
+    <button class="audio-btn" id="audioBtn" onclick="toggleMusic()" aria-label="Musiqini aç və ya bağla">
+        <div class="music-bars"><span></span><span></span><span></span></div>
+        <span id="audioText">Musiqi: Sönülü</span>
+    </button>
+
+    <!-- İsti Parlayan Girlyanda İşıqları -->
+    <div class="garland-container">
+        <div class="garland-wire" id="garlandWire"></div>
+    </div>
+
+    <!-- Yuxarı Künclərdə Şam Budaqları, Qırmızı Giləmeyvə və Bəzək Topları -->
+    <svg class="corner-bough left" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-10 -5 Q65 18 145 8 Q90 36 180 42 Q85 52 125 84 Q55 62 35 118 Q18 68 -10 55 Z" fill="#0d3b2e"/>
+        <path d="M-10 -2 Q55 24 122 14 Q72 42 148 52 Q68 58 98 88 Q42 64 16 105 Q10 60 -10 42 Z" fill="#14533f"/>
+        <!-- Qızılı və qırmızı giləmeyvələr -->
+        <circle cx="42" cy="24" r="5" fill="#d90429"/>
+        <circle cx="51" cy="28" r="4.5" fill="#ef233c"/>
+        <circle cx="45" cy="34" r="4.2" fill="#b90020"/>
+        <circle cx="96" cy="22" r="4.5" fill="#ffd166"/>
+        <circle cx="105" cy="26" r="3.8" fill="#d90429"/>
+        <!-- Asılmış şüşə oyuncaq top -->
+        <line x1="78" y1="22" x2="78" y2="54" stroke="#e6c265" stroke-width="1.4"/>
+        <circle cx="78" cy="64" r="11" fill="#c1121f" stroke="#e6c265" stroke-width="1.2"/>
+        <circle cx="74" cy="60" r="3" fill="rgba(255,255,255,0.55)"/>
+        <line x1="124" y1="16" x2="124" y2="42" stroke="#e6c265" stroke-width="1.2"/>
+        <circle cx="124" cy="50" r="9" fill="#e6c265" stroke="#fff3cc" stroke-width="1"/>
+        <circle cx="121" cy="47" r="2.5" fill="rgba(255,255,255,0.65)"/>
+    </svg>
+
+    <svg class="corner-bough right" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-10 -5 Q65 18 145 8 Q90 36 180 42 Q85 52 125 84 Q55 62 35 118 Q18 68 -10 55 Z" fill="#0d3b2e"/>
+        <path d="M-10 -2 Q55 24 122 14 Q72 42 148 52 Q68 58 98 88 Q42 64 16 105 Q10 60 -10 42 Z" fill="#14533f"/>
+        <circle cx="42" cy="24" r="5" fill="#d90429"/>
+        <circle cx="51" cy="28" r="4.5" fill="#ef233c"/>
+        <circle cx="45" cy="34" r="4.2" fill="#b90020"/>
+        <circle cx="96" cy="22" r="4.5" fill="#ffd166"/>
+        <circle cx="105" cy="26" r="3.8" fill="#d90429"/>
+        <line x1="78" y1="22" x2="78" y2="54" stroke="#e6c265" stroke-width="1.4"/>
+        <circle cx="78" cy="64" r="11" fill="#c1121f" stroke="#e6c265" stroke-width="1.2"/>
+        <circle cx="74" cy="60" r="3" fill="rgba(255,255,255,0.55)"/>
+        <line x1="124" y1="16" x2="124" y2="42" stroke="#e6c265" stroke-width="1.2"/>
+        <circle cx="124" cy="50" r="9" fill="#e6c265" stroke="#fff3cc" stroke-width="1"/>
+        <circle cx="121" cy="47" r="2.5" fill="rgba(255,255,255,0.65)"/>
+    </svg>
+
+    <!-- Mərkəzi Başlıq -->
+    <div class="top-title">
+        <div class="eyebrow">✨ Yeni İl Möcüzəsi • 2027 ✨</div>
+        <h2>Səmimiyyətlə, Xüsusi Təbrik</h2>
+    </div>
+
+    <!-- 3D Zərf Səhnəsi -->
+    <div class="scene">
+        <div class="envelope-wrapper" id="envelope" onclick="toggleEnvelope()">
+            <div class="envelope-back"></div>
+            <div class="envelope-liner"></div>
+
+            <!-- Zərfin İçindən Çıxan Təbrik Məktubu -->
+            <div class="letter" id="letterCard" onclick="if (isOpened) event.stopPropagation();">
+                <button class="close-letter-btn" type="button" onclick="toggleEnvelope(event)" aria-label="Zərfi bağla" title="Zərfi bağla">×</button>
+                <div class="corner-ornament c-tl"></div>
+                <div class="corner-ornament c-tr"></div>
+                <div class="corner-ornament c-bl"></div>
+                <div class="corner-ornament c-br"></div>
+
+                <div class="letter-year-badge">✦ 2027 ✦</div>
+                <h1>Əziz Aytən xanım və Yunis, 2027-ci İliniz Mübarək!</h1>
+
+                <div class="gold-divider"><span>❄</span></div>
+
+                <p>
+                    Həyatın ən gözəl təsadüflərindən biri də gözlənilmədən eyni yola düşməkdir. 
+                    Bir <span class="highlight-crimson">qatar səfərində</span> başlayan tanışlığımızın bu qədər səmimi və dəyərli bir dostluğa çevrilməsi mənim üçün çox xoşdur.
+                </p>
+
+                <!-- Balaca Yunis üçün xüsusi arzu qutusu -->
+                <div class="yunis-card">
+                    <div class="yunis-card-title">🚂⭐ Balaca Yunisə Xüsusi Salam! ⭐🎁</div>
+                    <p>
+                        Yeni il sənə bol-bol oyuncaq, şən gülüş, maraqlı kəşflər, möcüzəli nağıllar və hər günü bayram kimi keçən sevincli anlar gətirsin!
+                    </p>
+                </div>
+
+                <p>
+                    Arzu edirəm ki, yeni il sizə möhkəm cansağlığı, ailə ocağınızda bitib-tükənməyən hüzur və hər dayanacağı xoşbəxtlik olan uğurlu yollar gətirsin.
+                </p>
+
+                <div class="signature-block">
+                    <div class="sig-label">Səmimiyyətlə və ən xoş arzularla,</div>
+                    <div class="sig-name">Xanım Cəlilova</div>
+                </div>
+            </div>
+
+            <!-- Zərfin Ön Qanadları -->
+            <div class="envelope-front">
+                <div class="flap-left"></div>
+                <div class="flap-right"></div>
+                <div class="flap-bottom"></div>
+            </div>
+
+            <div class="envelope-gold-trim"></div>
+
+            <!-- 3D Açılan Üst Qapaq -->
+            <div class="envelope-top">
+                <div class="envelope-top-shape"></div>
+            </div>
+
+            <!-- Realistik Qızılı Mum Möhür -->
+            <div class="wax-seal">
+                <span class="seal-year">2027</span>
+                <span class="seal-icon">❄️</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hint" id="hintText" onclick="toggleEnvelope()">
+        Zərfi açmaq üçün üzərinə toxunun ✨
+    </div>
+
+    <!-- Aşağıdakı İncə Bayram Atmosferi (Yolka, Hədiyyə, Qatar) -->
+    <div class="horizon-scene">
+        <!-- Sol Bəzəkli İşıqlı Şam Ağacı və Hədiyyə Qutuları -->
+        <svg class="side-tree left" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="treeDarkL" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#19664d"/>
+                    <stop offset="100%" stop-color="#07261c"/>
+                </linearGradient>
+                <radialGradient id="starGlowL" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff8d6"/>
+                    <stop offset="55%" stop-color="#ffd166"/>
+                    <stop offset="100%" stop-color="#e09f1f" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <!-- Gövdə -->
+            <rect x="97" y="206" width="26" height="32" rx="4" fill="#4a1e12"/>
+            <!-- Qatlı şam budaqları -->
+            <path d="M110 132 L28 214 Q110 228 192 214 Z" fill="url(#treeDarkL)" stroke="#e6c265" stroke-width="1" stroke-opacity="0.35"/>
+            <path d="M110 92 L42 170 Q110 184 178 170 Z" fill="#114b38" stroke="#e6c265" stroke-width="1" stroke-opacity="0.4"/>
+            <path d="M110 56 L58 124 Q110 136 162 124 Z" fill="#165e46" stroke="#e6c265" stroke-width="1" stroke-opacity="0.45"/>
+            <path d="M110 28 L76 80 Q110 90 144 80 Z" fill="#1c7356" stroke="#e6c265" stroke-width="1" stroke-opacity="0.5"/>
+            <!-- Qızılı girlyanda zəncirləri -->
+            <path d="M78 76 Q110 94 142 76" stroke="#ffe082" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M60 120 Q110 146 160 120" stroke="#ffe082" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M44 166 Q110 198 176 166" stroke="#ffe082" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Parlaq Ulduz -->
+            <circle cx="110" cy="24" r="20" fill="url(#starGlowL)" opacity="0.85"/>
+            <polygon points="110,6 115,19 129,20 118,28 121,41 110,34 99,41 102,28 91,20 105,19" fill="#fff3b0" stroke="#e6c265" stroke-width="1"/>
+            <!-- Rəngarəng Şüşə Oyuncaqlar -->
+            <circle cx="94" cy="64" r="6" fill="#d90429"/><circle cx="92" cy="62" r="2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="126" cy="70" r="5.5" fill="#ffd166"/><circle cx="124" cy="68" r="1.8" fill="rgba(255,255,255,0.7)"/>
+            <circle cx="80" cy="108" r="7" fill="#ffd166"/><circle cx="77" cy="105" r="2.2" fill="rgba(255,255,255,0.65)"/>
+            <circle cx="112" cy="104" r="6.5" fill="#d90429"/><circle cx="110" cy="102" r="2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="142" cy="112" r="7" fill="#2ec4b6"/><circle cx="139" cy="109" r="2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="64" cy="156" r="7.5" fill="#d90429"/><circle cx="61" cy="153" r="2.2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="98" cy="152" r="7" fill="#ffd166"/><circle cx="95" cy="149" r="2.2" fill="rgba(255,255,255,0.65)"/>
+            <circle cx="130" cy="156" r="7.5" fill="#d90429"/><circle cx="127" cy="153" r="2.2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="160" cy="158" r="6.5" fill="#ffd166"/>
+            <circle cx="54" cy="200" r="8" fill="#ffd166"/>
+            <circle cx="86" cy="196" r="7.5" fill="#2ec4b6"/>
+            <circle cx="118" cy="202" r="8.5" fill="#d90429"/>
+            <circle cx="152" cy="198" r="7.5" fill="#ffd166"/>
+            <circle cx="176" cy="202" r="6.5" fill="#d90429"/>
+            <!-- Yanıb-sönən İşıqlar -->
+            <circle class="tree-twinkle" cx="88" cy="82" r="3.5" fill="#fff8cc"/>
+            <circle class="tree-twinkle d2" cx="132" cy="84" r="3.5" fill="#ff99ac"/>
+            <circle class="tree-twinkle d3" cx="68" cy="128" r="4" fill="#fff8cc"/>
+            <circle class="tree-twinkle" cx="124" cy="134" r="4" fill="#fff8cc"/>
+            <circle class="tree-twinkle d2" cx="152" cy="128" r="3.8" fill="#ffd166"/>
+            <circle class="tree-twinkle d3" cx="76" cy="176" r="4.2" fill="#ff99ac"/>
+            <circle class="tree-twinkle" cx="112" cy="182" r="4.5" fill="#fff8cc"/>
+            <circle class="tree-twinkle d2" cx="144" cy="176" r="4" fill="#fff8cc"/>
+            <!-- Hədiyyə Qutuları -->
+            <rect x="34" y="218" width="44" height="32" rx="4" fill="#a4161a" stroke="#ffd166" stroke-width="1"/>
+            <rect x="52" y="218" width="8" height="32" fill="#ffd166"/>
+            <rect x="34" y="230" width="44" height="6" fill="#ffd166"/>
+            <rect x="142" y="222" width="40" height="28" rx="4" fill="#1d3557" stroke="#ffd166" stroke-width="1"/>
+            <rect x="159" y="222" width="6" height="28" fill="#ffd166"/>
+            <rect x="142" y="233" width="40" height="5" fill="#ffd166"/>
+        </svg>
+
+        <!-- Sağ Bəzəkli İşıqlı Şam Ağacı və Hədiyyə Qutuları -->
+        <svg class="side-tree right" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="treeDarkR" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#19664d"/>
+                    <stop offset="100%" stop-color="#07261c"/>
+                </linearGradient>
+                <radialGradient id="starGlowR" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff8d6"/>
+                    <stop offset="55%" stop-color="#ffd166"/>
+                    <stop offset="100%" stop-color="#e09f1f" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect x="97" y="206" width="26" height="32" rx="4" fill="#4a1e12"/>
+            <path d="M110 132 L28 214 Q110 228 192 214 Z" fill="url(#treeDarkR)" stroke="#e6c265" stroke-width="1" stroke-opacity="0.35"/>
+            <path d="M110 92 L42 170 Q110 184 178 170 Z" fill="#114b38" stroke="#e6c265" stroke-width="1" stroke-opacity="0.4"/>
+            <path d="M110 56 L58 124 Q110 136 162 124 Z" fill="#165e46" stroke="#e6c265" stroke-width="1" stroke-opacity="0.45"/>
+            <path d="M110 28 L76 80 Q110 90 144 80 Z" fill="#1c7356" stroke="#e6c265" stroke-width="1" stroke-opacity="0.5"/>
+            <path d="M78 76 Q110 94 142 76" stroke="#ffe082" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M60 120 Q110 146 160 120" stroke="#ffe082" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M44 166 Q110 198 176 166" stroke="#ffe082" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="110" cy="24" r="20" fill="url(#starGlowR)" opacity="0.85"/>
+            <polygon points="110,6 115,19 129,20 118,28 121,41 110,34 99,41 102,28 91,20 105,19" fill="#fff3b0" stroke="#e6c265" stroke-width="1"/>
+            <circle cx="126" cy="64" r="6" fill="#d90429"/><circle cx="124" cy="62" r="2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="94" cy="70" r="5.5" fill="#ffd166"/>
+            <circle cx="140" cy="108" r="7" fill="#ffd166"/>
+            <circle cx="108" cy="104" r="6.5" fill="#d90429"/>
+            <circle cx="78" cy="112" r="7" fill="#2ec4b6"/>
+            <circle cx="156" cy="156" r="7.5" fill="#d90429"/>
+            <circle cx="122" cy="152" r="7" fill="#ffd166"/>
+            <circle cx="90" cy="156" r="7.5" fill="#d90429"/>
+            <circle cx="60" cy="158" r="6.5" fill="#ffd166"/>
+            <circle cx="166" cy="200" r="8" fill="#ffd166"/>
+            <circle cx="134" cy="196" r="7.5" fill="#2ec4b6"/>
+            <circle cx="102" cy="202" r="8.5" fill="#d90429"/>
+            <circle cx="68" cy="198" r="7.5" fill="#ffd166"/>
+            <circle cx="44" cy="202" r="6.5" fill="#d90429"/>
+            <circle class="tree-twinkle d2" cx="132" cy="82" r="3.5" fill="#fff8cc"/>
+            <circle class="tree-twinkle" cx="88" cy="84" r="3.5" fill="#ff99ac"/>
+            <circle class="tree-twinkle d3" cx="152" cy="128" r="4" fill="#fff8cc"/>
+            <circle class="tree-twinkle" cx="96" cy="134" r="4" fill="#fff8cc"/>
+            <circle class="tree-twinkle d2" cx="68" cy="128" r="3.8" fill="#ffd166"/>
+            <circle class="tree-twinkle d3" cx="144" cy="176" r="4.2" fill="#ff99ac"/>
+            <circle class="tree-twinkle" cx="108" cy="182" r="4.5" fill="#fff8cc"/>
+            <circle class="tree-twinkle d2" cx="76" cy="176" r="4" fill="#fff8cc"/>
+            <rect x="142" y="218" width="44" height="32" rx="4" fill="#a4161a" stroke="#ffd166" stroke-width="1"/>
+            <rect x="160" y="218" width="8" height="32" fill="#ffd166"/>
+            <rect x="142" y="230" width="44" height="6" fill="#ffd166"/>
+            <rect x="38" y="222" width="40" height="28" rx="4" fill="#2d6a4f" stroke="#ffd166" stroke-width="1"/>
+            <rect x="55" y="222" width="6" height="28" fill="#ffd166"/>
+            <rect x="38" y="233" width="40" height="5" fill="#ffd166"/>
+        </svg>
+
+        <div class="train-track"></div>
+        <!-- Hərəkətli Parlaq Qatar -->
+        <div class="train-silhouette">
+            <div class="train-car"><div class="win"></div><div class="win"></div><div class="win"></div></div>
+            <div class="train-car"><div class="win"></div><div class="win"></div><div class="win"></div></div>
+            <div class="train-car engine"><div class="win"></div><div class="win"></div></div>
+        </div>
+        <div class="ground-glow"></div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. GİRLYANDA İŞIQLARI
+        ========================================================= */
+        const garlandWire = document.getElementById('garlandWire');
+        const bulbCount = window.innerWidth < 600 ? 12 : 20;
+        for (let i = 0; i < bulbCount; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'bulb';
+            garlandWire.appendChild(bulb);
+        }
+
+        /* =========================================================
+           2. CANVAS QURULUMU (Bokeh, Qar, Atəşfəşanlıq, Konfetti)
+        ========================================================= */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let isOpened = false;
+
+        function resizeCanvases() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            bgCanvas.width = width;
+            bgCanvas.height = height;
+            fxCanvas.width = width;
+            fxCanvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvases);
+        resizeCanvases();
+
+        // İsti parıltılı Bokeh dairələri
+        const bokehParticles = Array.from({ length: 24 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 48 + 18,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.22,
+            alpha: Math.random() * 0.14 + 0.04,
+            hue: Math.random() > 0.35 ? '255, 214, 120' : '255, 130, 145',
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        // Dərinlikli və zəngin qar dənəcikləri (parallax, bokeh və kristal qar)
+        const snowTypes = ['circle', 'circle', 'crystal', 'sparkle'];
+        const snowflakes = Array.from({ length: 170 }, () => createSnowItem(true));
+        const sparks = [];
+
+        function createSnowItem(randomY = false) {
+            const depth = Math.random(); // 0 (uzaq) - 1 (yaxın)
+            const type = snowTypes[Math.floor(Math.random() * snowTypes.length)];
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -20 - Math.random() * 40,
+                r: type === 'crystal' ? (depth * 7 + 5.5) : (depth * 3.2 + 1.2),
+                speedY: depth * 1.65 + 0.55,
+                driftX: (Math.random() - 0.5) * 0.55,
+                wobble: Math.random() * Math.PI * 2,
+                wobbleSpeed: Math.random() * 0.025 + 0.01,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.025,
+                opacity: depth * 0.55 + 0.35,
+                isGold: Math.random() > 0.84,
+                type: type
+            };
+        }
+
+        function drawCrystalSnowflake(ctx, x, y, radius, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.lineWidth = Math.max(0.9, radius * 0.12);
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 6; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -radius);
+                ctx.stroke();
+
+                // İncə yan budaqlar
+                ctx.beginPath();
+                ctx.moveTo(0, -radius * 0.58);
+                ctx.lineTo(-radius * 0.28, -radius * 0.78);
+                ctx.moveTo(0, -radius * 0.58);
+                ctx.lineTo(radius * 0.28, -radius * 0.78);
+                ctx.stroke();
+
+                ctx.rotate(Math.PI / 3);
+            }
+            ctx.restore();
+        }
+
+        function launchFirework(x, y) {
+            const colors = ['#fff3cc', '#ffd166', '#e6c265', '#ff99ac', '#ffffff'];
+            for (let i = 0; i < 42; i++) {
+                const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.18;
+                const speed = Math.random() * 4.5 + 1.8;
+                sparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    gravity: 0.06,
+                    alpha: 1,
+                    decay: Math.random() * 0.012 + 0.01,
+                    size: Math.random() * 2.6 + 1.4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    type: 'spark'
+                });
+            }
+        }
+
+        function launchGoldConfetti() {
+            const colors = ['#ffd166', '#fff3cc', '#d4af37', '#ff8fa3', '#ffffff'];
+            for (let i = 0; i < 65; i++) {
+                sparks.push({
+                    x: width * 0.5 + (Math.random() - 0.5) * 260,
+                    y: height * 0.45,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: -(Math.random() * 7 + 4),
+                    gravity: 0.14,
+                    alpha: 1,
+                    decay: 0.006,
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    angle: Math.random() * Math.PI,
+                    spin: (Math.random() - 0.5) * 0.25,
+                    type: 'confetti'
+                });
+            }
+        }
+
+        let celebrationTimer = null;
+
+        function animate() {
+            bgCtx.clearRect(0, 0, width, height);
+            fxCtx.clearRect(0, 0, width, height);
+
+            // Bokeh çək
+            bokehParticles.forEach(b => {
+                b.x += b.vx;
+                b.y += b.vy;
+                b.phase += 0.01;
+                if (b.x < -b.r) b.x = width + b.r;
+                if (b.x > width + b.r) b.x = -b.r;
+                if (b.y < -b.r) b.y = height + b.r;
+                if (b.y > height + b.r) b.y = -b.r;
+
+                const currentAlpha = b.alpha + Math.sin(b.phase) * 0.03;
+                const grad = bgCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+                grad.addColorStop(0, `rgba(${b.hue}, ${Math.max(0.01, currentAlpha)})`);
+                grad.addColorStop(1, `rgba(${b.hue}, 0)`);
+                bgCtx.fillStyle = grad;
+                bgCtx.beginPath();
+                bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            });
+
+            // Qar dənəciklərini çək (açılanda daha sürətli və bol)
+            const speedBoost = isOpened ? 1.5 : 1.0;
+            snowflakes.forEach((s, idx) => {
+                s.wobble += s.wobbleSpeed;
+                s.rotation += s.rotSpeed;
+                s.y += s.speedY * speedBoost;
+                s.x += Math.sin(s.wobble) * 0.65 + s.driftX;
+
+                if (s.y > height + 24) {
+                    snowflakes[idx] = createSnowItem(false);
+                }
+                if (s.x > width + 24) s.x = -24;
+                if (s.x < -24) s.x = width + 24;
+
+                bgCtx.save();
+                bgCtx.globalAlpha = s.opacity;
+                bgCtx.fillStyle = s.isGold ? '#ffe8a3' : '#ffffff';
+                bgCtx.strokeStyle = s.isGold ? '#ffe8a3' : '#ffffff';
+
+                if (s.type === 'crystal') {
+                    bgCtx.shadowBlur = 10;
+                    bgCtx.shadowColor = s.isGold ? 'rgba(255, 209, 102, 0.85)' : 'rgba(255, 255, 255, 0.8)';
+                    drawCrystalSnowflake(bgCtx, s.x, s.y, s.r, s.rotation);
+                } else {
+                    if (s.r > 2.4) {
+                        bgCtx.shadowBlur = 8;
+                        bgCtx.shadowColor = s.isGold ? '#ffd166' : '#ffffff';
+                    }
+                    bgCtx.beginPath();
+                    bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+                bgCtx.restore();
+            });
+
+            // Atəşfəşanlıq & Konfetti çək
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const p = sparks[i];
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0 || p.y > height + 30) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = p.alpha;
+                fxCtx.fillStyle = p.color;
+
+                if (p.type === 'spark') {
+                    fxCtx.shadowBlur = 10;
+                    fxCtx.shadowColor = p.color;
+                    fxCtx.beginPath();
+                    fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    fxCtx.fill();
+                } else {
+                    p.angle += p.spin;
+                    fxCtx.translate(p.x, p.y);
+                    fxCtx.rotate(p.angle);
+                    fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+                }
+                fxCtx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        /* =========================================================
+           3. ZƏRFİN AÇILIB-BAĞLANMASI
+        ========================================================= */
+        function toggleEnvelope(e) {
+            if (e && e.stopPropagation) {
+                e.stopPropagation();
+            }
+            const envelope = document.getElementById('envelope');
+            const hint = document.getElementById('hintText');
+            isOpened = !isOpened;
+
+            envelope.classList.toggle('open', isOpened);
+            document.body.classList.toggle('envelope-opened', isOpened);
+
+            if (isOpened) {
+                hint.textContent = 'Zərfi bağlamaq üçün × düyməsinə toxunun ✨';
+                launchGoldConfetti();
+                launchFirework(width * 0.25, height * 0.25);
+                setTimeout(() => launchFirework(width * 0.75, height * 0.22), 380);
+                setTimeout(() => launchFirework(width * 0.5, height * 0.16), 820);
+
+                celebrationTimer = setInterval(() => {
+                    if (isOpened) {
+                        launchFirework(
+                            width * (0.15 + Math.random() * 0.7),
+                            height * (0.14 + Math.random() * 0.28)
+                        );
+                    }
+                }, 2600);
+            } else {
+                hint.textContent = 'Zərfi açmaq üçün üzərinə toxunun ✨';
+                clearInterval(celebrationTimer);
+            }
+        }
+
+        /* =========================================================
+           4. WEB AUDIO API - ŞİRİN MUSİQİ QUTUSU MELODİYASI
+        ========================================================= */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyInterval = null;
+        let noteIndex = 0;
+
+        // Yumşaq "Jingle Bells" / Yeni İl musiqi qutusu notları
+        const notes = [
+            { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.7 },
+            { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.7 },
+            { f: 659.25, d: 0.35 }, { f: 783.99, d: 0.35 }, { f: 523.25, d: 0.5 }, { f: 587.33, d: 0.25 }, { f: 659.25, d: 0.9 },
+            { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.5 }, { f: 698.46, d: 0.25 },
+            { f: 698.46, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.35 }, { f: 659.25, d: 0.25 },
+            { f: 659.25, d: 0.35 }, { f: 587.33, d: 0.35 }, { f: 587.33, d: 0.35 }, { f: 659.25, d: 0.35 },
+            { f: 587.33, d: 0.6 }, { f: 783.99, d: 0.7 }
+        ];
+
+        function playBellNote(freq, duration) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.65);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.7);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('audioBtn');
+            const label = document.getElementById('audioText');
+
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isMusicPlaying = !isMusicPlaying;
+            btn.classList.toggle('playing', isMusicPlaying);
+
+            if (isMusicPlaying) {
+                label.textContent = 'Musiqi: Açıq';
+                playNextNote();
+            } else {
+                label.textContent = 'Musiqi: Sönülü';
+                clearTimeout(melodyInterval);
+            }
+        }
+
+        function playNextNote() {
+            if (!isMusicPlaying) return;
+            const current = notes[noteIndex];
+            playBellNote(current.f, current.d);
+            noteIndex = (noteIndex + 1) % notes.length;
+            melodyInterval = setTimeout(playNextNote, current.d * 780);
+        }
+
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>
